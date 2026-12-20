@@ -157,6 +157,8 @@ package and the command stay `autoxgb`.
   origin, and `AUTOXGB_ALLOWED_HOSTS` to change the Host check. A wildcard origin is refused.
 
 ### Fixed
+- `HolidayCalendar.is_holiday` now checks holidays outside the calendar's
+  initial year range (#213).
 - `PerformanceMonitor.calculate_trend` now reports rising MAE, MSE, RMSE and
   MAPE as negative trends. It rejects windows shorter than two periods and
   returns `None` for missing, non-numeric or non-finite values (#205).

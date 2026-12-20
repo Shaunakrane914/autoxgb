@@ -37,6 +37,12 @@ class TestHolidayCalendar:
         # Test non-holiday
         assert not calendar.is_holiday("2024-03-15")
 
+    def test_is_holiday_outside_default_years(self):
+        calendar = HolidayCalendar("US")
+
+        assert calendar.is_holiday("2015-12-25")
+        assert not calendar.is_holiday("2015-12-15")
+
     def test_is_holiday_different_date_formats(self):
         """Test is_holiday with different date formats."""
         calendar = HolidayCalendar(country="US", years=[2024])
