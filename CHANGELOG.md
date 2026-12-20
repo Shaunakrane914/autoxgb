@@ -160,6 +160,7 @@ package and the command stay `autoxgb`.
 - `AutoLagSelector.fit` clears stored ACF and PACF values at the start of each
   fit, so `get_acf_values()` and `get_pacf_values()` return `None` after
   refitting on short or all-missing data (#253).
+- `NotificationService` rejects an unknown channel name when it is created, instead of silently never sending on it (#252).
 - `DriftDetector` validates `categorical_method`, `numerical_method` and
   `significance_level` when it is created, so a misspelt method or an
   out-of-range threshold fails before the first batch (#245).
