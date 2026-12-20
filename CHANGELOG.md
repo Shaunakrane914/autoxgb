@@ -159,9 +159,24 @@ package and the command stay `autoxgb`.
 ### Fixed
 - `HolidayCalendar.is_holiday` now checks holidays outside the calendar's
   initial year range (#213).
+- `WalkForwardValidator.validate` and `cross_val_score` now raise a `ValueError`
+  naming the required and actual row counts when the data is too short for one
+  fold, instead of an sklearn error about empty arrays (#219).
+- `SeasonalityDetector` now recognises multiplicative seasonality when the spread
+  grows with the cycle mean and avoids undefined correlations for constant inputs (#223).
+- `TemporalMetrics.prediction_interval_coverage` now rejects empty inputs and
+  crossed intervals where `lower_bound > upper_bound`, naming the first offending
+  index (#217).
+- `SeasonalityDetector.detect` now interpolates interior gaps and trims missing
+  values at the edges so missing observations no longer compress the time axis (#215).
+- `ModelRegistry` now preserves the next version number across deletions and
+  reloads so registering a model cannot overwrite a surviving version (#197).
 - `PerformanceMonitor.calculate_trend` now reports rising MAE, MSE, RMSE and
   MAPE as negative trends. It rejects windows shorter than two periods and
   returns `None` for missing, non-numeric or non-finite values (#205).
+- `HolidayCalendar` now counts days to and from holidays across the first and
+  last calendar years of a dataset, including New Year's Day after a December
+  training window (#214).
 - `DriftDetector` flags a feature whose values all become missing, lists it under
   `empty_features`, and reports baseline and current missing-value rates for
   compared features (#208).
