@@ -62,6 +62,9 @@ class AutoLagSelector:
         Returns:
             self
         """
+        self.acf_values_ = None
+        self.pacf_values_ = None
+
         if isinstance(data, pd.Series):
             data = cast(np.ndarray, data.values)
 

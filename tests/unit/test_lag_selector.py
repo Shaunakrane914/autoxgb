@@ -304,3 +304,27 @@ class TestAutoLagSelector:
 
         assert selector.is_fitted_
         assert selector.selected_lags_ == [1]
+
+    @pytest.mark.parametrize(
+        "refit_data, expected_lags",
+        [
+            (np.full(20, np.nan), [1]),
+            (np.arange(10.0), [1, 2]),
+        ],
+    )
+    def test_refit_on_short_series_clears_stale_correlations(
+        self, seasonal_series, refit_data, expected_lags
+    ):
+        """Refitting on short or all-NaN data must clear previous ACF/PACF arrays."""
+        selector = AutoLagSelector(max_lags=10).fit(seasonal_series)
+        assert selector.get_acf_values() is not None
+        assert selector.get_pacf_values() is not None
+
+        selector.fit(refit_data)
+
+        assert selector.is_fitted_
+        assert selector.selected_lags_ == expected_lags
+        assert selector.get_acf_values() is None
+        assert selector.get_pacf_values() is None
+        assert selector.acf_values_ is None
+        assert selector.pacf_values_ is None
